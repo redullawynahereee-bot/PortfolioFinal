@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Wena Redulla Pintin Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body id="home">
+
+<header>
+    <div class="profile_name">
+        Wena Redulla Pintin
+    </div>
+
+    <nav class="topmenu">
+        <a href="#about">About Me</a>
+        <a href="#projects">Project Details</a>
+        <a href="#skills">Skills</a>
+        <a href="#recommendations">Recommendations</a>
+    </nav>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-img">
+
+    <p>
+        I am an aspiring web developer who enjoys designing user-friendly websites and continuously improving my programming skills. I specialize in HTML, CSS, and JavaScript, and I love creating responsive, accessible, and visually appealing web projects. My goal is to build websites that provide great user experiences while showcasing my growth as a developer.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+    <h2>Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png">
+            <p>CSS Styling</p>
+        </div>
+
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968342.png">
+            <p>Python Programming</p>
+        </div>
+
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/2772/2772128.png">
+            <p>SQL Database</p>
+        </div>
+
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721279.png">
+            <p>UI / UX Design</p>
+        </div>
+
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968267.png">
+            <p>Git Version Control</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+    <h2>Project Details</h2>
+
+    <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>Created a personal portfolio using HTML and CSS.</p>
+    </div>
+
+    <div class="project-card">
+        <h3>Arduino LED Controller</h3>
+        <p>Built LED controller using Arduino board.</p>
+    </div>
+
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations" class="section">
+<h2>Recommendations</h2>
+
+<div class="recommendation">
+    Wena is hardworking and creative.
+</div>
+
+<div class="recommendation">
+    She communicates well and works effectively with teams.
+</div>
+
+<div class="recommendation">
+    She is eager to learn new technologies.
+</div>
+
+<!-- FORM -->
+<div class="recommendation-form">
+    <h3>Leave a Recommendation</h3>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="newRec" placeholder="Write your recommendation"></textarea>
+
+    <button onclick="addRecommendation()">Submit</button>
+</div>
+
+</section>
+
+<!-- HOME ICON -->
+<div class="iconbutton">
+    <a href="#home">🏠</a>
+</div>
+
+<!-- CUSTOM POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <p>✅ Thank you for leaving a recommendation!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function addRecommendation(){
+
+    let name = document.getElementById("name").value;
+    let message = document.getElementById("newRec").value;
+
+    if(message.trim() !== ""){
+
+        let newDiv = document.createElement("div");
+        newDiv.className = "recommendation";
+        newDiv.innerHTML = message + " — " + name;
+
+        document.getElementById("recommendations").appendChild(newDiv);
+
+        // SHOW CUSTOM POPUP
+        document.getElementById("popup").style.display = "flex";
+
+        document.getElementById("name").value = "";
+        document.getElementById("newRec").value = "";
+    }
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
